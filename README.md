@@ -1,5 +1,7 @@
 # Push The Cheese 2 · Rust
 
+**[Watch the 8 second promo](./promo/promo.mp4)**
+
 Two players. One screen. One cheese. A local two-player Rust remake of [Push The Cheese 2](https://github.com/ionisingTuna/push-the-cheese-2).
 
 Red taps the left half to push right. Blue taps the right half to push left. Drive the cheese through the far edge to score. The cheese returns to the centre after each goal. First to three wins.
