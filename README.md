@@ -13,6 +13,12 @@ Red taps the left half to push right. Blue taps the right half to push left. Dri
 
 Use landscape on a phone for the largest rink. Each new touch counts once, and two players can tap at the same time. The game calls the score aloud, red first, and has separate calls for ties and wins. A new goal replaces any still-playing score call.
 
+## Screenshots
+
+![The Rust remake mid-match. Red leads blue 2 to 1, and the cheese is on the blue side of the rink](./mid-match.png)
+
+A local two-player match in the desktop build.
+
 ## Run on desktop
 
 Install Rust with [rustup](https://rustup.rs/). On Debian/Ubuntu, install `libasound2-dev` and have a working OpenGL window session. Then run:
