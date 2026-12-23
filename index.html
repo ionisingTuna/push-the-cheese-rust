@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#16171c">
+<title>Push The Cheese 2 | Rust</title>
+<style>
+html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; background: #16171c; color: #fce9bd; }
+body { font: 16px system-ui, sans-serif; }
+canvas { display: block; width: 100%; height: 100%; touch-action: none; outline: none; }
+p { position: absolute; left: 1rem; top: 0.5rem; }
+</style>
+</head>
+<body>
+<p id="loading" role="status">Loading the cheese rink…</p>
+<canvas id="glcanvas" tabindex="0" aria-label="Push The Cheese 2 game. Enter starts or restarts. A pushes for red. L pushes for blue. M mutes the score calls."></canvas>
+<noscript><p>JavaScript is needed to load the Rust WebAssembly game.</p></noscript>
+<script src="gl.js"></script>
+<script src="audio.js"></script>
+<script>
+(() => {
+const status = document.getElementById('loading');
+const canvas = document.getElementById('glcanvas');
+canvas.addEventListener('pointerdown', () => canvas.focus());
+window.addEventListener('keydown', e => {
+  if (['Enter', 'KeyA', 'KeyL', 'KeyM'].includes(e.code) && document.activeElement !== canvas) canvas.focus();
+}, {capture: true});
+const showError = () => { status.hidden = false; status.textContent = 'The rink could not start. Reload or try a browser with WebGL.'; };
+window.addEventListener('unhandledrejection', showError);
+window.addEventListener('error', showError);
+try {
+  load('push_the_cheese_rust.wasm');
+  canvas.focus();
+  status.hidden = true;
+} catch (error) { showError(); }
+})();
+</script>
+</body>
+</html>
