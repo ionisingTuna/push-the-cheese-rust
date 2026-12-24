@@ -1,5 +1,7 @@
 # Push The Cheese 2 · Rust
 
+https://github.com/user-attachments/assets/822ba8a6-c9fe-4bae-a513-5f4758a8084b
+
 **[Watch the 8 second promo](./promo/promo.mp4)**
 
 Two players. One screen. One cheese. A local two-player Rust remake of [Push The Cheese 2](https://github.com/ionisingTuna/push-the-cheese-2).
